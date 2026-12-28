@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f59e0b" id="meta-theme-color" />
+  <title>مودك اليوم</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg-c1: #ffecd2;
+      --bg-c2: #fcb69f;
+      --bg-c3: #ffd89b;
+      --accent: #e67e22;
+      --accent-dark: #c05621;
+      --orb1: rgba(251, 191, 36, 0.55);
+      --orb2: rgba(249, 115, 22, 0.45);
+      --orb3: rgba(253, 186, 116, 0.5);
+      --card-bg: rgba(255, 255, 255, 0.68);
+      --card-border: rgba(255, 255, 255, 0.65);
+      --text-main: #2d1b10;
+      --text-muted: #6b4c3a;
+      --grad-angle: 135deg;
+      --glow-opacity: 0.75;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'SF Arabic', 'Geeza Pro', 'Tajawal', 'Cairo', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(var(--grad-angle), var(--bg-c1) 0%, var(--bg-c2) 55%, var(--bg-c3) 100%);
+      transition: background 0.7s ease, color 0.4s ease;
+    }
+
+    body.dark-mood {
+      --card-bg: rgba(18, 22, 38, 0.58);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: rgba(226, 232, 240, 0.78);
+    }
+
+    /* Ambient floating orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--glow-opacity);
+      transition: opacity 0.4s ease;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      transition: background 0.8s ease, transform 0.8s ease;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 68vw;
+      height: 68vw;
+      max-width: 420px;
+      max-height: 420px;
+      top: -12%;
+      right: -14%;
+      background: var(--orb1);
+    }
+
+    .orb-2 {
+      width: 60vw;
+      height: 60vw;
+      max-width: 380px;
+      max-height: 380px;
+      bottom: 8%;
+      left: -16%;
+      background: var(--orb2);
+      animation-delay: -4s;
+      animation-duration: 15s;
+    }
+
+    .orb-3 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 300px;
+      max-height: 300px;
+      top: 42%;
+      right: 18%;
+      background: var(--orb3);
+      animation-delay: -7s;
+      animation-duration: 10s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-18px, 24px) scale(1.08); }
+      100% { transform: translate(22px, -16px) scale(0.95); }
+    }
+
+    .glass {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+      transition: background 0.5s ease, border-color 0.5s ease;
+    }
+
+    /* Animated SVG Mood Face */
+    .mood-stage {
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .mood-character {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: gentleBob 3.4s ease-in-out infinite;
+    }
+
+    .mood-character.pop {
+      animation: popGesture 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mood-character.swipe-left {
+      transform: translateX(-48px) rotate(-8deg) scale(0.92);
+      opacity: 0.4;
+    }
+
+    .mood-character.swipe-right {
+      transform: translateX(48px) rotate(8deg) scale(0.92);
+      opacity: 0.4;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.2deg); }
+    }
+
+    @keyframes popGesture {
+      0% { transform: scale(1) rotate(0deg); }
+      30% { transform: scale(1.16) rotate(-6deg); }
+      60% { transform: scale(0.95) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .eye-blink {
+      transform-origin: center;
+      animation: blink 4.2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.12); }
+    }
+
+    .float-accent {
+      animation: floatAccent 2.6s ease-in-out infinite;
+    }
+
+    @keyframes floatAccent {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.95; }
+      50% { transform: translateY(-6px) scale(1.1); opacity: 1; }
+    }
+
+    .rain-drop {
+      animation: rainFall 1.5s linear infinite;
+    }
+    .rain-drop:nth-child(2) { animation-delay: 0.5s; }
+    .rain-drop:nth-child(3) { animation-delay: 1s; }
+
+    @keyframes rainFall {
+      0% { transform: translateY(0); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateY(20px); opacity: 0; }
+    }
+
+    /* Particles overlay */
+    #particles-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      font-size: 24px;
+      will-change: transform, opacity;
+      animation: burstUp 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes burstUp {
+      0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 0; }
+      18% { opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* Range slider */
+    input[type="range"].mood-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.22);
+      outline: none;
+    }
+
+    input[type="range"].mood-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.4s ease;
+    }
+
+    input[type="range"].mood-slider::-webkit-slider-thumb:active {
+      transform: scale(1.18);
+    }
+
+    input[type="range"].mood-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+
+    /* Hide scrollbar on horizontal strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Bottom nav safe area */
+    .bottom-nav {
+      padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    }
+
+    .app-container {
+      padding-bottom: calc(7.1rem + env(safe-area-inset-bottom));
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: max(1rem, env(safe-area-inset-top));
+      left: 50%;
+      transform: translate(-50%, -120%);
+      z-index: 80;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    .accent-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+      transition: transform 0.15s ease, filter 0.2s ease, background 0.4s ease;
+    }
+    .accent-btn:active {
+      transform: scale(0.96);
+    }
+
+    .muted-text { color: var(--text-muted); }
+
+    .mood-pill.active {
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .palette-swatch.active {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+      transform: scale(1.04);
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeInView 0.28s ease;
+    }
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeInView {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="ambient-bg" id="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Gesture Particles Layer -->
+  <div id="particles-layer"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="glass px-4 py-2.5 rounded-full text-sm font-bold shadow-lg flex items-center gap-2 whitespace-nowrap">
+    <span id="toast-icon">✨</span>
+    <span id="toast-text">تم الحفظ</span>
+  </div>
+
+  <!-- Main Mobile Shell -->
+  <main class="relative z-10 max-w-md mx-auto px-4 app-container min-h-dvh flex flex-col">
+    <!-- Top Header -->
+    <header class="flex items-center justify-between py-2 mb-2">
+      <div>
+        <h1 class="text-2xl font-extrabold tracking-tight leading-tight">مودك اليوم</h1>
+        <p class="text-xs muted-text font-medium" id="today-date"></p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="sound-toggle-btn" type="button" aria-label="تبديل الصوت"
+          class="glass w-10 h-10 rounded-full flex items-center justify-center text-lg active:scale-95 transition">
+          🔔
+        </button>
+        <button id="open-share-btn" type="button" aria-label="مشاركة البطاقة"
+          class="glass px-3.5 h-10 rounded-full flex items-center gap-1.5 text-sm font-bold active:scale-95 transition">
+          <span>📤</span>
+          <span>بطاقة</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: TODAY (اليوم) -->
+    <section id="view-today" class="view-panel active space-y-4">
+      <!-- Hero Mood Stage with Swipe & Tap Gestures -->
+      <div id="mood-stage" class="mood-stage glass rounded-[2rem] p-5 text-center relative overflow-hidden cursor-pointer">
+        <!-- Swipe hint arrows -->
+        <div class="flex items-center justify-between text-xs muted-text font-semibold mb-1">
+          <button id="prev-mood-btn" type="button" aria-label="المود السابق"
+            class="w-8 h-8 rounded-full bg-white/30 hover:bg-white/50 flex items-center justify-center active:scale-90 transition">
+            ›
+          </button>
+          <span id="mood-badge" class="px-3 py-1 rounded-full bg-white/35 text-[11px] font-bold">
+            اسحب للتغيير • اضغط للإيماءة
+          </span>
+          <button id="next-mood-btn" type="button" aria-label="المود التالي"
+            class="w-8 h-8 rounded-full bg-white/30 hover:bg-white/50 flex items-center justify-center active:scale-90 transition">
+            ‹
+          </button>
+        </div>
+
+        <!-- Animated SVG Expression -->
+        <div class="flex justify-center my-2">
+          <div id="mood-character" class="mood-character w-44 h-44 flex items-center justify-center"></div>
+        </div>
+
+        <!-- Mood Title & Quote -->
+        <h2 id="mood-title" class="text-2xl font-extrabold mb-1">رايق ومبسوط</h2>
+        <p id="mood-quote" class="text-sm muted-text leading-relaxed max-w-[18rem] mx-auto min-h-[2.6rem]">
+          طاقتك اليوم تشبه صباح مشمس، استمتع بكل لحظة صغيرة.
+        </p>
+
+        <!-- Gesture dots indicator -->
+        <div id="mood-dots" class="flex justify-center gap-1.5 mt-3"></div>
+      </div>
+
+      <!-- Mood Selector Strip -->
+      <div>
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-sm font-bold">اختر مودك</span>
+          <span class="text-[11px] muted-text font-medium" id="mood-counter">1 / 8</span>
+        </div>
+        <div id="mood-grid" class="grid grid-cols-4 gap-2"></div>
+      </div>
+
+      <!-- Intensity Slider -->
+      <div class="glass rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-sm font-bold">شدة الإحساس</span>
+          <span id="intensity-label" class="text-xs font-extrabold px-2.5 py-1 rounded-full text-white"
+            style="background: var(--accent);">متوسط • 3/5</span>
+        </div>
+        <input type="range" id="intensity-slider" min="1" max="5" step="1" value="3" class="mood-slider" />
+        <div class="flex justify-between text-[11px] muted-text mt-1.5 font-medium px-0.5">
+          <span>خفيف</span>
+          <span>متوسط</span>
+          <span>قوي جداً</span>
+        </div>
+      </div>
+
+      <!-- Quick Gesture Reactions -->
+      <div class="glass rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-sm font-bold">إيماءات سريعة</span>
+          <span class="text-[11px] muted-text">اضغط لإرسال تفاعل</span>
+        </div>
+        <div id="quick-gestures" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Quick Color Palette Strip -->
+      <div class="glass rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-sm font-bold">تشكيلة الألوان</span>
+          <button type="button" id="goto-colors-btn" class="text-xs font-bold underline underline-offset-4" style="color: var(--accent);">
+            تخصيص كامل
+          </button>
+        </div>
+        <div id="quick-palettes" class="flex gap-2.5 overflow-x-auto no-scrollbar py-1 px-0.5"></div>
+      </div>
+
+      <!-- Daily Note & Save Button -->
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <label for="mood-note" class="block text-sm font-bold">ملاحظة سريعة (اختياري)</label>
+        <textarea id="mood-note" rows="2" maxlength="180"
+          placeholder="اكتب وش السبب اللي خلاك تحس بهالمود اليوم..."
+          class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-white/45 border border-white/50 focus:outline-none focus:ring-2 placeholder:opacity-60 resize-none"
+          style="--tw-ring-color: var(--accent); color: inherit;"></textarea>
+        <button id="save-mood-btn" type="button"
+          class="accent-btn w-full py-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2">
+          <span>💾</span>
+          <span>حفظ مود اليوم</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: COLOR COMBINATIONS STUDIO (الألوان) -->
+    <section id="view-colors" class="view-panel space-y-4">
+      <div class="glass rounded-3xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-lg font-extrabold">استوديو الألوان</h2>
+            <p class="text-xs muted-text">اختر التشكيلة اللي تريح عينك وتشبه يومك</p>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-bold cursor-pointer select-none">
+            <input type="checkbox" id="auto-palette-toggle" class="w-4 h-4 accent-orange-500 rounded" checked />
+            <span>تلقائي</span>
+          </label>
+        </div>
+
+        <!-- Live preview strip -->
+        <div id="palette-preview-bar" class="h-16 rounded-2xl mb-3 flex items-center justify-between px-4 text-white font-bold shadow-inner transition-all duration-500">
+          <span id="preview-palette-name" class="text-sm drop-shadow">شمس الصباح</span>
+          <span id="preview-palette-codes" class="text-[11px] font-mono opacity-90" dir="ltr"></span>
+        </div>
+
+        <!-- Curated Palettes Grid -->
+        <div id="full-palettes-grid" class="grid grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Gradient Controls -->
+      <div class="glass rounded-3xl p-4 space-y-4">
+        <h3 class="text-sm font-extrabold">ضبط التدرج والإضاءة</h3>
+
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1.5">
+            <span>زاوية التدرج</span>
+            <span id="angle-val">135°</span>
+          </div>
+          <input type="range" id="angle-slider" min="0" max="360" step="15" value="135" class="mood-slider" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1.5">
+            <span>توهج الخلفية</span>
+            <span id="glow-val">75%</span>
+          </div>
+          <input type="range" id="glow-slider" min="0" max="100" step="5" value="75" class="mood-slider" />
+        </div>
+
+        <div class="flex gap-2">
+          <button id="random-combo-btn" type="button"
+            class="flex-1 py-3 rounded-2xl glass font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <span>🎲</span>
+            <span>تشكيلة عشوائية</span>
+          </button>
+          <button id="reset-colors-btn" type="button"
+            class="px-4 py-3 rounded-2xl glass font-bold text-xs active:scale-95 transition">
+            إعادة ضبط
+          </button>
+        </div>
+      </div>
+
+      <!-- Custom Color Mixer -->
+      <div class="glass rounded-3xl p-4 space-y-3">
+        <h3 class="text-sm font-extrabold">اصنع تشكيلتك الخاصة</h3>
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <label class="space-y-1.5 cursor-pointer">
+            <input type="color" id="custom-c1" value="#ffecd2" class="w-full h-12 rounded-xl border-0 cursor-pointer bg-transparent" />
+            <span class="block text-[11px] font-bold muted-text">اللون الأول</span>
+          </label>
+          <label class="space-y-1.5 cursor-pointer">
+            <input type="color" id="custom-c2" value="#fcb69f" class="w-full h-12 rounded-xl border-0 cursor-pointer bg-transparent" />
+            <span class="block text-[11px] font-bold muted-text">اللون الوسط</span>
+          </label>
+          <label class="space-y-1.5 cursor-pointer">
+            <input type="color" id="custom-c3" value="#ffd89b" class="w-full h-12 rounded-xl border-0 cursor-pointer bg-transparent" />
+            <span class="block text-[11px] font-bold muted-text">اللون الثالث</span>
+          </label>
+        </div>
+        <button id="apply-custom-btn" type="button"
+          class="accent-btn w-full py-3 rounded-2xl text-xs font-extrabold">
+          تطبيق الألوان المختارة
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: HISTORY (سجلي) -->
+    <section id="view-history" class="view-panel space-y-4">
+      <div class="glass rounded-3xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-lg font-extrabold">سجل مودك</h2>
+            <p class="text-xs muted-text" id="history-subtitle">رحلتك مع مشاعرك وألوانك</p>
+          </div>
+          <button id="clear-history-btn" type="button"
+            class="text-xs font-bold px-3 py-1.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300 hidden">
+            مسح الكل
+          </button>
+        </div>
+
+        <!-- Distribution summary -->
+        <div id="mood-stats" class="space-y-2 mb-2"></div>
+      </div>
+
+      <div id="history-list" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 px-4 bottom-nav">
+    <div class="max-w-md mx-auto glass rounded-[1.75rem] p-1.5 grid grid-cols-3 gap-1 shadow-xl">
+      <button type="button" data-tab="today"
+        class="nav-btn active flex flex-col items-center justify-center py-2 rounded-2xl text-xs font-bold transition">
+        <span class="text-lg leading-none mb-0.5">😊</span>
+        <span>اليوم</span>
+      </button>
+      <button type="button" data-tab="colors"
+        class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-xs font-bold transition">
+        <span class="text-lg leading-none mb-0.5">🎨</span>
+        <span>الألوان</span>
+      </button>
+      <button type="button" data-tab="history"
+        class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-xs font-bold transition">
+        <span class="text-lg leading-none mb-0.5">📅</span>
+        <span>سجلي</span>
+      </button>
+    </div>
+    <p class="max-w-md mx-auto text-center text-[11px] font-bold muted-text mt-1.5 opacity-90">
+      اعداد وتصميم خديجه ال مستنير
+    </p>
+  </nav>
+
+  <!-- Share Mood Card Modal -->
+  <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="w-full max-w-sm glass rounded-[2rem] p-5 relative space-y-4">
+      <button id="close-share-btn" type="button" aria-label="إغلاق"
+        class="absolute top-4 left-4 w-8 h-8 rounded-full bg-white/35 flex items-center justify-center font-bold">
+        ✕
+      </button>
+      <h3 class="text-base font-extrabold text-center">بطاقة مودك اليوم</h3>
+
+      <!-- Visual Preview Card -->
+      <div id="share-card-preview" class="rounded-[1.75rem] p-6 text-center shadow-lg transition-all">
+        <div class="text-[11px] font-bold opacity-80 mb-2" id="share-date"></div>
+        <div id="share-svg-wrap" class="w-28 h-28 mx-auto mb-2"></div>
+        <h4 id="share-mood-title" class="text-xl font-extrabold mb-1"></h4>
+        <div id="share-intensity" class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold bg-white/30 mb-2"></div>
+        <p id="share-quote" class="text-xs leading-relaxed opacity-90"></p>
+        <p id="share-note-preview" class="text-xs italic mt-2 pt-2 border-t border-white/30 hidden"></p>
+        <div class="text-[10px] font-bold opacity-75 mt-3">✨ مودك اليوم</div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="download-card-btn" type="button"
+          class="accent-btn py-3 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+          <span>⬇️</span>
+          <span>تنزيل صورة</span>
+        </button>
+        <button id="copy-card-btn" type="button"
+          class="glass py-3 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+          <span>📋</span>
+          <span>نسخ النص</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Clear Modal (no confirm()) -->
+  <div id="clear-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="w-full max-w-xs glass rounded-3xl p-5 text-center space-y-4">
+      <div class="text-3xl">🗑️</div>
+      <h3 class="text-base font-extrabold">مسح كل السجل؟</h3>
+      <p class="text-xs muted-text">سيتم حذف جميع المودات المحفوظة من هذا الجهاز.</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="cancel-clear-btn" type="button" class="glass py-2.5 rounded-xl text-xs font-bold">إلغاء</button>
+        <button id="confirm-clear-btn" type="button" class="py-2.5 rounded-xl text-xs font-bold bg-red-500 text-white">نعم، امسح</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Data Definitions ----------
+    const MOODS = [
+      {
+        id: 'happy',
+        name: 'رايق ومبسوط',
+        short: 'رايق',
+        emoji: '😊',
+        quote: 'طاقتك اليوم تشبه صباح مشمس، استمتع بكل لحظة صغيرة.',
+        particles: ['✨', '🌟', '💛', '☀️', '🌻'],
+        defaultPaletteId: 'sunrise',
+        faceColor: '#FDE047',
+        faceStroke: '#CA8A04',
+        cheekColor: '#FB7185',
+        freq: 523.25
+      },
+      {
+        id: 'excited',
+        name: 'متحمس ونشيط',
+        short: 'متحمس',
+        emoji: '🤩',
+        quote: 'الحماس يلمع فيك اليوم! وقت مثالي تبدأ فيه خطوة جديدة.',
+        particles: ['🔥', '⚡', '🎉', '🚀', '💥'],
+        defaultPaletteId: 'coral',
+        faceColor: '#FDBA74',
+        faceStroke: '#EA580C',
+        cheekColor: '#F43F5E',
+        freq: 659.25
+      },
+      {
+        id: 'calm',
+        name: 'هادي ومرتاح',
+        short: 'هادي',
+        emoji: '😌',
+        quote: 'خذ نفس عميق وخلّ كل شي يمشي على مهله وبسكينة.',
+        particles: ['🌿', '🍃', '💧', '🫧', '☁️'],
+        defaultPaletteId: 'mint',
+        faceColor: '#99F6E4',
+        faceStroke: '#0D9488',
+        cheekColor: '#5EEAD4',
+        freq: 392.00
+      },
+      {
+        id: 'love',
+        name: 'حنون وممتن',
+        short: 'ممتن',
+        emoji: '🥰',
+        quote: 'قلبك دافئ اليوم، شارك كلمة لطيفة مع شخص تحبه.',
+        particles: ['💗', '💕', '🌸', '✨', '🌷'],
+        defaultPaletteId: 'rose',
+        faceColor: '#FBCFE8',
+        faceStroke: '#DB2777',
+        cheekColor: '#F472B6',
+        freq: 587.33
+      },
+      {
+        id: 'focused',
+        name: 'مركز ومبدع',
+        short: 'مركز',
+        emoji: '🧐',
+        quote: 'ذهنك صافي اليوم، ركّز على هدف واحد وراح تنجزه ببراعة.',
+        particles: ['💡', '🧠', '⭐', '💎', '🎯'],
+        defaultPaletteId: 'violet',
+        faceColor: '#C4B5FD',
+        faceStroke: '#6D28D9',
+        cheekColor: '#A78BFA',
+        freq: 440.00
+      },
+      {
+        id: 'tired',
+        name: 'تعبان ومحتاج راحة',
+        short: 'تعبان',
+        emoji: '😴',
+        quote: 'مو لازم تسوي كل شي اليوم، الراحة جزء من الإنجاز.',
+        particles: ['🌙', '💤', '⭐', '☁️', '🫧'],
+        defaultPaletteId: 'midnight',
+        faceColor: '#93C5FD',
+        faceStroke: '#3B82F6',
+        cheekColor: '#60A5FA',
+        freq: 293.66
+      },
+      {
+        id: 'stressed',
+        name: 'مضغوط وقلق',
+        short: 'مضغوط',
+        emoji: '😵‍💫',
+        quote: 'وقّف لحظة وتنفّس ببطء، مو كل شي مستعجل يستاهل قلقك.',
+        particles: ['🌬️', '🫧', '🍃', '✨', '🤍'],
+        defaultPaletteId: 'ember',
+        faceColor: '#FCA5A5',
+        faceStroke: '#B91C1C',
+        cheekColor: '#EF4444',
+        freq: 329.63
+      },
+      {
+        id: 'sad',
+        name: 'حزين ومحتاج دعم',
+        short: 'حزين',
+        emoji: '🥺',
+        quote: 'عادي تحس بذا الشعور، كل غيمة تمر وتطلع الشمس بعدها.',
+        particles: ['🌧️', '💙', '🫂', '🤍', '🌈'],
+        defaultPaletteId: 'ocean',
+        faceColor: '#BAE6FD',
+        faceStroke: '#0284C7',
+        cheekColor: '#7DD3FC',
+        freq: 261.63
+      }
+    ];
+
+    const PALETTES = [
+      { id: 'sunrise', name: 'شمس الصباح', c1: '#ffecd2', c2: '#fcb69f', c3: '#ffd89b', accent: '#ea580c', accentDark: '#c2410c', orb1: 'rgba(251,191,36,0.55)', orb2: 'rgba(249,115,22,0.45)', orb3: 'rgba(254,215,170,0.6)', dark: false },
+      { id: 'coral', name: 'غروب المرجان', c1: '#ff9a9e', c2: '#fecfef', c3: '#fbc2eb', accent: '#e11d48', accentDark: '#be123c', orb1: 'rgba(251,113,133,0.55)', orb2: 'rgba(244,114,182,0.45)', orb3: 'rgba(253,186,116,0.4)', dark: false },
+      { id: 'mint', name: 'نسيم النعناع', c1: '#d4fc79', c2: '#96e6a1', c3: '#84fab0', accent: '#059669', accentDark: '#047857', orb1: 'rgba(52,211,153,0.5)', orb2: 'rgba(45,212,191,0.45)', orb3: 'rgba(167,243,208,0.55)', dark: false },
+      { id: 'rose', name: 'ورد ولافندر', c1: '#fad0c4', c2: '#ffd1ff', c3: '#f6d5f7', accent: '#db2777', accentDark: '#be185d', orb1: 'rgba(244,114,182,0.5)', orb2: 'rgba(192,132,252,0.4)', orb3: 'rgba(253,164,175,0.5)', dark: false },
+      { id: 'violet', name: 'بنفسجي حالم', c1: '#a18cd1', c2: '#fbc2eb', c3: '#8ec5fc', accent: '#7c3aed', accentDark: '#5b21b6', orb1: 'rgba(139,92,246,0.55)', orb2: 'rgba(99,102,241,0.45)', orb3: 'rgba(232,121,249,0.4)', dark: false },
+      { id: 'midnight', name: 'ليل مخملي', c1: '#0f172a', c2: '#1e1b4b', c3: '#312e81', accent: '#818cf8', accentDark: '#4f46e5', orb1: 'rgba(99,102,241,0.45)', orb2: 'rgba(56,189,248,0.32)', orb3: 'rgba(168,85,247,0.32)', dark: true },
+      { id: 'ocean', name: 'عمق البحر', c1: '#0c4a6e', c2: '#0369a1', c3: '#1e293b', accent: '#38bdf8', accentDark: '#0284c7', orb1: 'rgba(56,189,248,0.4)', orb2: 'rgba(14,165,233,0.35)', orb3: 'rgba(45,212,191,0.28)', dark: true },
+      { id: 'ember', name: 'دفا الكهرمان', c1: '#7c2d12', c2: '#9a3412', c3: '#451a03', accent: '#fb923c', accentDark: '#ea580c', orb1: 'rgba(251,146,60,0.42)', orb2: 'rgba(239,68,68,0.32)', orb3: 'rgba(245,158,11,0.32)', dark: true },
+      { id: 'sand', name: 'رمال نجد', c1: '#f5ebe0', c2: '#e3d5ca', c3: '#d5bdaf', accent: '#9a6b4c', accentDark: '#785037', orb1: 'rgba(213,189,175,0.65)', orb2: 'rgba(186,143,115,0.4)', orb3: 'rgba(245,235,224,0.6)', dark: false },
+      { id: 'aurora', name: 'شفق قطبي', c1: '#064e3b', c2: '#0f766e', c3: '#312e81', accent: '#2dd4bf', accentDark: '#0d9488', orb1: 'rgba(45,212,191,0.4)', orb2: 'rgba(129,140,248,0.38)', orb3: 'rgba(52,211,153,0.3)', dark: true }
+    ];
+
+    const QUICK_GESTURES = [
+      { id: 'clap', label: 'احتفال', emoji: '🎉', particles: ['🎉', '🎊', '✨', '🙌'], msg: 'كفو! تستاهل كل الفرح اليوم' },
+      { id: 'coffee', label: 'قهوة', emoji: '☕', particles: ['☕', '🤎', '✨', '🥐'], msg: 'وقت كوب قهوة يضبط المزاج' },
+      { id: 'hug', label: 'عناق', emoji: '🤗', particles: ['🤗', '💛', '🤍', '🌸'], msg: 'دعوة دافئة لك: كل شي بيكون تمام' },
+      { id: 'energy', label: 'طاقة', emoji: '⚡', particles: ['⚡', '🔥', '💪', '🚀'], msg: 'طاقة عالية! انطلق ليومك' },
+      { id: 'calm', label: 'نفس عميق', emoji: '🌬️', particles: ['🌬️', '🫧', '🌿', '☁️'], msg: 'شهيق عميق... وزفير يريح البال' }
+    ];
+
+    const INTENSITY_LABELS = ['', 'خفيف', 'هادي', 'متوسط', 'واضح', 'قوي جداً'];
+
+    // ---------- App State ----------
+    const STORAGE_KEY = 'moodak_alyawm_history_v1';
+    const PREFS_KEY = 'moodak_alyawm_prefs_v1';
+
+    const state = {
+      moodIndex: 0,
+      paletteId: 'sunrise',
+      autoPalette: true,
+      intensity: 3,
+      angle: 135,
+      glow: 75,
+      soundEnabled: true,
+      customPalette: null,
+      history: [],
+      activeTab: 'today'
+    };
+
+    // Load saved data safely
+    try {
+      const savedHistory = localStorage.getItem(STORAGE_KEY);
+      if (savedHistory) state.history = JSON.parse(savedHistory) || [];
+      const savedPrefs = localStorage.getItem(PREFS_KEY);
+      if (savedPrefs) {
+        const p = JSON.parse(savedPrefs);
+        if (typeof p.soundEnabled === 'boolean') state.soundEnabled = p.soundEnabled;
+        if (typeof p.autoPalette === 'boolean') state.autoPalette = p.autoPalette;
+      }
+    } catch (e) { /* storage unavailable */ }
+
+    function saveHistory() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history)); } catch (e) {}
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify({
+          soundEnabled: state.soundEnabled,
+          autoPalette: state.autoPalette
+        }));
+      } catch (e) {}
+    }
+
+    function getCurrentMood() {
+      return MOODS[state.moodIndex];
+    }
+
+    function getCurrentPalette() {
+      if (state.paletteId === 'custom' && state.customPalette) return state.customPalette;
+      return PALETTES.find(p => p.id === state.paletteId) || PALETTES[0];
+    }
+
+    // ---------- Animated SVG Mood Expressions ----------
+    function renderMoodSVG(mood, size = 176) {
+      const c = mood.faceColor;
+      const s = mood.faceStroke;
+      const ch = mood.cheekColor;
+      let inner = '';
+      let accents = '';
+
+      switch (mood.id) {
+        case 'happy':
+          inner = `
+            <circle cx="52" cy="70" r="10" fill="${ch}" opacity="0.45"/>
+            <circle cx="128" cy="70" r="10" fill="${ch}" opacity="0.45"/>
+            <g class="eye-blink"><ellipse cx="64" cy="58" rx="7" ry="9" fill="#2d1b10"/><circle cx="66" cy="55" r="2.5" fill="#fff"/></g>
+            <g class="eye-blink"><ellipse cx="116" cy="58" rx="7" ry="9" fill="#2d1b10"/><circle cx="118" cy="55" r="2.5" fill="#fff"/></g>
+            <path d="M58 84 Q90 116 122 84" stroke="#2d1b10" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+          `;
+          accents = `
+            <text x="20" y="38" font-size="22" class="float-accent">✨</text>
+            <text x="142" y="42" font-size="20" class="float-accent" style="animation-delay:0.6s">☀️</text>
+          `;
+          break;
+        case 'excited':
+          inner = `
+            <circle cx="50" cy="72" r="10" fill="${ch}" opacity="0.5"/>
+            <circle cx="130" cy="72" r="10" fill="${ch}" opacity="0.5"/>
+            <text x="50" y="66" font-size="24" text-anchor="middle" class="float-accent">⭐</text>
+            <text x="130" y="66" font-size="24" text-anchor="middle" class="float-accent" style="animation-delay:0.3s">⭐</text>
+            <path d="M58 84 Q90 122 122 84 Z" fill="#2d1b10"/>
+            <path d="M72 99 Q90 112 108 99" fill="#fb7185"/>
+          `;
+          accents = `
+            <text x="16" y="44" font-size="24" class="float-accent">🔥</text>
+            <text x="142" y="38" font-size="24" class="float-accent" style="animation-delay:0.5s">⚡</text>
+          `;
+          break;
+        case 'calm':
+          inner = `
+            <circle cx="50" cy="72" r="11" fill="${ch}" opacity="0.4"/>
+            <circle cx="130" cy="72" r="11" fill="${ch}" opacity="0.4"/>
+            <path d="M52 60 Q64 50 76 60" stroke="#134e4a" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M104 60 Q116 50 128 60" stroke="#134e4a" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M68 88 Q90 102 112 88" stroke="#134e4a" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          `;
+          accents = `
+            <text x="18" y="40" font-size="22" class="float-accent">🍃</text>
+            <text x="140" y="44" font-size="22" class="float-accent" style="animation-delay:0.8s">🫧</text>
+          `;
+          break;
+        case 'love':
+          inner = `
+            <circle cx="48" cy="74" r="11" fill="${ch}" opacity="0.55"/>
+            <circle cx="132" cy="74" r="11" fill="${ch}" opacity="0.55"/>
+            <path d="M56 58 Q64 46 72 58" stroke="#831843" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+            <path d="M108 58 Q116 46 124 58" stroke="#831843" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+            <path d="M74 86 Q90 106 106 86" stroke="#831843" stroke-width="6" stroke-linecap="round" fill="none"/>
+          `;
+          accents = `
+            <text x="16" y="42" font-size="24" class="float-accent">💗</text>
+            <text x="138" y="36" font-size="22" class="float-accent" style="animation-delay:0.4s">💕</text>
+            <text x="132" y="128" font-size="18" class="float-accent" style="animation-delay:1s">🌸</text>
+          `;
+          break;
+        case 'focused':
+          inner = `
+            <path d="M50 45 L76 50" stroke="#2e1065" stroke-width="5" stroke-linecap="round"/>
+            <path d="M104 42 Q116 36 128 45" stroke="#2e1065" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <g class="eye-blink"><circle cx="64" cy="60" r="8" fill="#2e1065"/><circle cx="66" cy="57" r="2.5" fill="#fff"/></g>
+            <g class="eye-blink"><circle cx="116" cy="60" r="8" fill="#2e1065"/><circle cx="118" cy="57" r="2.5" fill="#fff"/></g>
+            <circle cx="116" cy="60" r="17" stroke="#4c1d95" stroke-width="4" fill="rgba(255,255,255,0.22)"/>
+            <line x1="130" y1="72" x2="144" y2="96" stroke="#4c1d95" stroke-width="4" stroke-linecap="round"/>
+            <path d="M70 92 Q90 88 108 92" stroke="#2e1065" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          `;
+          accents = `
+            <text x="16" y="38" font-size="24" class="float-accent">💡</text>
+          `;
+          break;
+        case 'tired':
+          inner = `
+            <path d="M52 62 Q64 70 76 62" stroke="#1e3a8a" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+            <path d="M104 62 Q116 70 128 62" stroke="#1e3a8a" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="90" cy="94" rx="11" ry="13" fill="#1e3a8a"/>
+            <ellipse cx="90" cy="98" rx="7" ry="5" fill="#60a5fa" opacity="0.7"/>
+          `;
+          accents = `
+            <text x="132" y="42" font-size="22" class="float-accent" font-weight="bold" fill="#e0e7ff">💤</text>
+            <text x="18" y="40" font-size="22" class="float-accent" style="animation-delay:0.7s">🌙</text>
+          `;
+          break;
+        case 'stressed':
+          inner = `
+            <path d="M50 48 L74 56" stroke="#7f1d1d" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M130 48 L106 56" stroke="#7f1d1d" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="64" cy="64" r="9" fill="#fff" stroke="#7f1d1d" stroke-width="3"/>
+            <circle cx="64" cy="64" r="3.5" fill="#7f1d1d"/>
+            <circle cx="116" cy="64" r="9" fill="#fff" stroke="#7f1d1d" stroke-width="3"/>
+            <circle cx="116" cy="64" r="3.5" fill="#7f1d1d"/>
+            <path d="M62 96 Q72 86 82 96 T102 96 T118 96" stroke="#7f1d1d" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          `;
+          accents = `
+            <text x="138" y="54" font-size="20" class="float-accent">💦</text>
+            <text x="16" y="42" font-size="22" class="float-accent" style="animation-delay:0.5s">🌬️</text>
+          `;
+          break;
+        case 'sad':
+          inner = `
+            <path d="M50 50 Q62 42 74 48" stroke="#0c4a6e" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M130 50 Q118 42 106 48" stroke="#0c4a6e" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <g class="eye-blink"><circle cx="64" cy="64" r="8" fill="#0c4a6e"/><circle cx="66" cy="61" r="2.8" fill="#fff"/></g>
+            <g class="eye-blink"><circle cx="116" cy="64" r="8" fill="#0c4a6e"/><circle cx="118" cy="61" r="2.8" fill="#fff"/></g>
+            <path d="M66 99 Q90 80 114 99" stroke="#0c4a6e" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M58 78 Q53 90 58 94 Q63 90 58 78 Z" fill="#38bdf8" class="rain-drop"/>
+            <path d="M122 80 Q117 92 122 96 Q127 92 122 80 Z" fill="#38bdf8" class="rain-drop"/>
+          `;
+          accents = `
+            <text x="18" y="38" font-size="22" class="float-accent">☁️</text>
+            <text x="140" y="40" font-size="20" class="float-accent" style="animation-delay:0.6s">💙</text>
+          `;
+          break;
+      }
+
+      return `
+        <svg viewBox="0 0 180 150" width="${size}" height="${size}" aria-label="${mood.name}">
+          <defs>
+            <radialGradient id="fg-${mood.id}" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="${c}" stop-opacity="1"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="90" cy="136" rx="44" ry="8" fill="rgba(0,0,0,0.12)"/>
+          <circle cx="90" cy="72" r="56" fill="${c}"/>
+          <circle cx="90" cy="72" r="56" fill="url(#fg-${mood.id})" stroke="${s}" stroke-width="4"/>
+          ${inner}
+          ${accents}
+        </svg>
+      `;
+    }
+
+    // ---------- Audio Feedback (Web Audio API) ----------
+    let audioCtx = null;
+    function playChime(freq = 523.25) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.18, audioCtx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.09, audioCtx.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.27);
+      } catch (e) {}
+    }
+
+    // ---------- Particle Gesture Burst ----------
+    function spawnParticles(emojis, originX, originY, count = 12) {
+      const layer = document.getElementById('particles-layer');
+      const cx = originX ?? window.innerWidth / 2;
+      const cy = originY ?? window.innerHeight * 0.32;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'particle';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const dist = 75 + Math.random() * 110;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 60;
+        const rot = (Math.random() - 0.5) * 90;
+        el.style.left = `${cx - 12}px`;
+        el.style.top = `${cy - 12}px`;
+        el.style.setProperty('--dx', `${dx}px`);
+        el.style.setProperty('--dy', `${dy}px`);
+        el.style.setProperty('--rot', `${rot}deg`);
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1350);
+      }
+    }
+
+    // ---------- Toast ----------
+    let toastTimer = null;
+    function showToast(text, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = text;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // ---------- Apply Theme & Colors ----------
+    function applyTheme() {
+      const p = getCurrentPalette();
+      const root = document.documentElement;
+      root.style.setProperty('--bg-c1', p.c1);
+      root.style.setProperty('--bg-c2', p.c2);
+      root.style.setProperty('--bg-c3', p.c3);
+      root.style.setProperty('--accent', p.accent);
+      root.style.setProperty('--accent-dark', p.accentDark);
+      root.style.setProperty('--orb1', p.orb1);
+      root.style.setProperty('--orb2', p.orb2);
+      root.style.setProperty('--orb3', p.orb3);
+      root.style.setProperty('--grad-angle', `${state.angle}deg`);
+      // Combine base glow setting with intensity boost
+      const glowFactor = Math.min(1, (state.glow / 100) * (0.7 + state.intensity * 0.08));
+      root.style.setProperty('--glow-opacity', glowFactor.toFixed(2));
+      document.body.classList.toggle('dark-mood', !!p.dark);
+      document.getElementById('meta-theme-color').setAttribute('content', p.c1);
+
+      // Update palette studio preview bar
+      const bar = document.getElementById('palette-preview-bar');
+      if (bar) {
+        bar.style.background = `linear-gradient(${state.angle}deg, ${p.c1}, ${p.c2}, ${p.c3})`;
+        bar.style.color = p.dark ? '#f8fafc' : '#1e293b';
+        document.getElementById('preview-palette-name').textContent = p.name;
+        document.getElementById('preview-palette-codes').textContent = `${p.c1.toUpperCase()} • ${p.c2.toUpperCase()}`;
+      }
+
+      // Highlight active swatches
+      document.querySelectorAll('.palette-swatch').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.paletteId === state.paletteId);
+      });
+
+      // Update intensity badge
+      const intensityBadge = document.getElementById('intensity-label');
+      if (intensityBadge) {
+        intensityBadge.textContent = `${INTENSITY_LABELS[state.intensity]} • ${state.intensity}/5`;
+      }
+
+      // Update active nav tab highlight
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.classList.toggle('active', active);
+        if (active) {
+          btn.style.background = p.accent;
+          btn.style.color = '#ffffff';
+        } else {
+          btn.style.background = 'transparent';
+          btn.style.color = '';
+        }
+      });
+    }
+
+    // ---------- Render Mood UI ----------
+    function renderMood(animatePop = false) {
+      const mood = getCurrentMood();
+      const charEl = document.getElementById('mood-character');
+      charEl.innerHTML = renderMoodSVG(mood, 172);
+      if (animatePop) {
+        charEl.classList.remove('pop');
+        void charEl.offsetWidth;
+        charEl.classList.add('pop');
+      }
+
+      document.getElementById('mood-title').textContent = mood.name;
+      document.getElementById('mood-quote').textContent = mood.quote;
+      document.getElementById('mood-counter').textContent = `${state.moodIndex + 1} / ${MOODS.length}`;
+
+      // Scale character subtly with intensity
+      const scale = 0.88 + state.intensity * 0.045;
+      charEl.style.transform = `scale(${scale})`;
+
+      // Update dots
+      const dotsEl = document.getElementById('mood-dots');
+      dotsEl.innerHTML = MOODS.map((m, i) => `
+        <button type="button" data-dot="${i}" aria-label="${m.name}"
+          class="h-2 rounded-full transition-all duration-300 ${i === state.moodIndex ? 'w-6' : 'w-2 opacity-35'}"
+          style="background: ${i === state.moodIndex ? 'var(--accent)' : 'currentColor'};"></button>
+      `).join('');
+
+      dotsEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectMood(Number(btn.dataset.dot));
+        });
+      });
+
+      // Highlight mood grid pills
+      document.querySelectorAll('.mood-pill').forEach((btn, i) => {
+        btn.classList.toggle('active', i === state.moodIndex);
+      });
+    }
+
+    function selectMood(idx, withParticles = true) {
+      const len = MOODS.length;
+      state.moodIndex = ((idx % len) + len) % len;
+      const mood = getCurrentMood();
+      if (state.autoPalette) {
+        state.paletteId = mood.defaultPaletteId;
+      }
+      applyTheme();
+      renderMood(true);
+      playChime(mood.freq);
+      if (withParticles) {
+        const rect = document.getElementById('mood-stage').getBoundingClientRect();
+        spawnParticles(mood.particles, rect.left + rect.width / 2, rect.top + rect.height * 0.42, 10);
+      }
+    }
+
+    // ---------- Build Static Controls ----------
+    function buildMoodGrid() {
+      const grid = document.getElementById('mood-grid');
+      grid.innerHTML = MOODS.map((m, i) => `
+        <button type="button" data-idx="${i}"
+          class="mood-pill glass rounded-2xl py-2.5 px-1 flex flex-col items-center gap-1 transition active:scale-95">
+          <span class="text-2xl leading-none">${m.emoji}</span>
+          <span class="text-[11px] font-bold truncate max-w-full">${m.short}</span>
+        </button>
+      `).join('');
+      grid.querySelectorAll('.mood-pill').forEach(btn => {
+        btn.addEventListener('click', () => selectMood(Number(btn.dataset.idx)));
+      });
+    }
+
+    function buildQuickGestures() {
+      const wrap = document.getElementById('quick-gestures');
+      wrap.innerHTML = QUICK_GESTURES.map(g => `
+        <button type="button" data-gid="${g.id}"
+          class="shrink-0 px-3.5 py-2 rounded-full bg-white/40 border border-white/50 text-xs font-bold flex items-center gap-1.5 active:scale-90 transition">
+          <span class="text-base">${g.emoji}</span>
+          <span>${g.label}</span>
+        </button>
+      `).join('');
+      wrap.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const g = QUICK_GESTURES.find(item => item.id === btn.dataset.gid);
+          if (!g) return;
+          const rect = btn.getBoundingClientRect();
+          spawnParticles(g.particles, rect.left + rect.width / 2, rect.top, 14);
+          playChime(getCurrentMood().freq * 1.25);
+          showToast(g.msg, g.emoji);
+          const charEl = document.getElementById('mood-character');
+          charEl.classList.remove('pop');
+          void charEl.offsetWidth;
+          charEl.classList.add('pop');
+        });
+      });
+    }
+
+    function buildPalettes() {
+      const quick = document.getElementById('quick-palettes');
+      quick.innerHTML = PALETTES.map(p => `
+        <button type="button" data-palette-id="${p.id}" aria-label="${p.name}"
+          class="palette-swatch shrink-0 w-11 h-11 rounded-2xl shadow-md transition active:scale-90 border-2 border-white/70"
+          style="background: linear-gradient(135deg, ${p.c1}, ${p.c2}, ${p.c3});"></button>
+      `).join('');
+
+      const full = document.getElementById('full-palettes-grid');
+      full.innerHTML = PALETTES.map(p => `
+        <button type="button" data-palette-id="${p.id}"
+          class="palette-swatch rounded-2xl p-2.5 glass text-right transition active:scale-95">
+          <div class="h-14 rounded-xl mb-2 shadow-inner" style="background: linear-gradient(135deg, ${p.c1}, ${p.c2}, ${p.c3});"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold">${p.name}</span>
+            <span class="w-3.5 h-3.5 rounded-full border border-white" style="background:${p.accent};"></span>
+          </div>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.palette-swatch').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.paletteId = btn.dataset.paletteId;
+          state.autoPalette = false;
+          document.getElementById('auto-palette-toggle').checked = false;
+          savePrefs();
+          applyTheme();
+          const p = getCurrentPalette();
+          showToast(`تشكيلة: ${p.name}`, '🎨');
+          playChime(493.88);
+        });
+      });
+    }
+
+    // ---------- History Rendering ----------
+    function renderHistory() {
+      const list = document.getElementById('history-list');
+      const stats = document.getElementById('mood-stats');
+      const clearBtn = document.getElementById('clear-history-btn');
+
+      if (!state.history.length) {
+        clearBtn.classList.add('hidden');
+        stats.innerHTML = '<p class="text-xs muted-text text-center py-2">لا توجد مودات محفوظة بعد. احفظ أول مود من تبويب «اليوم»!</p>';
+        list.innerHTML = `
+          <div class="glass rounded-3xl p-8 text-center space-y-2">
+            <div class="text-4xl">🌈</div>
+            <p class="text-sm font-bold">سجلك فاضي حالياً</p>
+            <p class="text-xs muted-text">كل مود تحفظه مع ألوانه بيظهر هنا كذكريات جميلة.</p>
+          </div>
+        `;
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+
+      // Mood count distribution
+      const counts = {};
+      state.history.forEach(item => {
+        counts[item.moodId] = (counts[item.moodId] || 0) + 1;
+      });
+      const total = state.history.length;
+      const topMoods = Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4);
+
+      stats.innerHTML = topMoods.map(([id, cnt]) => {
+        const m = MOODS.find(x => x.id === id) || MOODS[0];
+        const pct = Math.round((cnt / total) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-bold">
+              <span>${m.emoji} ${m.short}</span>
+              <span>${cnt} (${pct}%)</span>
+            </div>
+            <div class="h-2 rounded-full bg-black/10 overflow-hidden">
+              <div class="h-full rounded-full transition-all" style="width:${pct}%; background:${m.faceStroke};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.innerHTML = state.history.map(item => {
+        const m = MOODS.find(x => x.id === item.moodId) || MOODS[0];
+        const dt = new Date(item.timestamp);
+        const dateStr = dt.toLocaleDateString('ar-SA', { weekday: 'short', day: 'numeric', month: 'short' });
+        const timeStr = dt.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+        return `
+          <div class="glass rounded-2xl p-3.5 flex items-start gap-3">
+            <div class="w-12 h-12 rounded-2xl shrink-0 flex items-center justify-center text-2xl shadow-md border border-white/50"
+              style="background: linear-gradient(135deg, ${item.c1}, ${item.c2}, ${item.c3});">
+              ${m.emoji}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-extrabold truncate">${m.name}</span>
+                <button type="button" data-del="${item.id}" aria-label="حذف"
+                  class="text-xs opacity-50 hover:opacity-100 px-1.5 py-0.5">✕</button>
+              </div>
+              <div class="flex items-center gap-2 text-[11px] muted-text mt-0.5">
+                <span>${dateStr} • ${timeStr}</span>
+                <span>•</span>
+                <span>شدة ${item.intensity}/5</span>
+              </div>
+              ${item.note ? `<p class="text-xs mt-1.5 leading-relaxed opacity-90">${escapeHtml(item.note)}</p>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.del;
+          state.history = state.history.filter(x => String(x.id) !== String(id));
+          saveHistory();
+          renderHistory();
+          showToast('تم حذف العنصر', '🗑️');
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    // ---------- Tab Switching ----------
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`view-${tab}`).classList.add('active');
+      if (tab === 'history') renderHistory();
+      applyTheme();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- Share Card Modal & Canvas Download ----------
+    function openShareModal() {
+      const mood = getCurrentMood();
+      const p = getCurrentPalette();
+      const note = document.getElementById('mood-note').value.trim();
+
+      const preview = document.getElementById('share-card-preview');
+      preview.style.background = `linear-gradient(${state.angle}deg, ${p.c1}, ${p.c2}, ${p.c3})`;
+      preview.style.color = p.dark ? '#f8fafc' : '#1e293b';
+
+      document.getElementById('share-date').textContent = new Date().toLocaleDateString('ar-SA', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.getElementById('share-svg-wrap').innerHTML = renderMoodSVG(mood, 112);
+      document.getElementById('share-mood-title').textContent = mood.name;
+      document.getElementById('share-intensity').textContent = `شدة الإحساس: ${INTENSITY_LABELS[state.intensity]} (${state.intensity}/5)`;
+      document.getElementById('share-quote').textContent = mood.quote;
+
+      const noteEl = document.getElementById('share-note-preview');
+      if (note) {
+        noteEl.textContent = `"${note}"`;
+        noteEl.classList.remove('hidden');
+      } else {
+        noteEl.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('share-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeShareModal() {
+      const modal = document.getElementById('share-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function downloadMoodCard() {
+      const mood = getCurrentMood();
+      const p = getCurrentPalette();
+      const note = document.getElementById('mood-note').value.trim();
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 720;
+      canvas.height = 900;
+      const ctx = canvas.getContext('2d');
+
+      const rad = (state.angle * Math.PI) / 180;
+      const x1 = 360 - Math.cos(rad) * 450;
+      const y1 = 450 - Math.sin(rad) * 450;
+      const x2 = 360 + Math.cos(rad) * 450;
+      const y2 = 450 + Math.sin(rad) * 450;
+      const grad = ctx.createLinearGradient(x1, y1, x2, y2);
+      grad.addColorStop(0, p.c1);
+      grad.addColorStop(0.55, p.c2);
+      grad.addColorStop(1, p.c3);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Soft decorative card
+      ctx.fillStyle = p.dark ? 'rgba(15,23,42,0.45)' : 'rgba(255,255,255,0.45)';
+      roundRect(ctx, 56, 90, 608, 720, 48);
+      ctx.fill();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = p.dark ? '#f8fafc' : '#1e293b';
+
+      // Date
+      ctx.font = '600 26px sans-serif';
+      const dateStr = new Date().toLocaleDateString('ar-SA', { weekday: 'long', day: 'numeric', month: 'long' });
+      ctx.fillText(dateStr, 360, 175);
+
+      // Emoji
+      ctx.font = '150px sans-serif';
+      ctx.fillText(mood.emoji, 360, 380);
+
+      // Title
+      ctx.font = 'bold 52px sans-serif';
+      ctx.fillText(mood.name, 360, 480);
+
+      // Intensity
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillStyle = p.accent;
+      ctx.fillText(`شدة الإحساس: ${INTENSITY_LABELS[state.intensity]} (${state.intensity}/5)`, 360, 535);
+
+      // Quote wrapped
+      ctx.fillStyle = p.dark ? '#e2e8f0' : '#334155';
+      ctx.font = '28px sans-serif';
+      wrapText(ctx, mood.quote, 360, 610, 500, 42);
+
+      if (note) {
+        ctx.font = 'italic 24px sans-serif';
+        ctx.fillStyle = p.dark ? '#cbd5e1' : '#475569';
+        wrapText(ctx, `"${note}"`, 360, 710, 480, 36);
+      }
+
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillStyle = p.dark ? 'rgba(255,255,255,0.7)' : 'rgba(30,41,59,0.65)';
+      ctx.fillText(`✨ مودك اليوم • ${p.name}`, 360, 775);
+
+      try {
+        const link = document.createElement('a');
+        link.download = `moodak-${mood.id}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('تم تنزيل البطاقة بنجاح', '⬇️');
+      } catch (e) {
+        showToast('تعذّر التنزيل في هذا المتصفح', '⚠️');
+      }
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + ' ';
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, y);
+          line = words[i] + ' ';
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, y);
+    }
+
+    function copyCardText() {
+      const mood = getCurrentMood();
+      const p = getCurrentPalette();
+      const note = document.getElementById('mood-note').value.trim();
+      const text = `مودك اليوم: ${mood.name} ${mood.emoji}\nشدة الإحساس: ${INTENSITY_LABELS[state.intensity]} (${state.intensity}/5)\nتشكيلة الألوان: ${p.name}\n${mood.quote}${note ? `\nملاحظتي: ${note}` : ''}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('تم نسخ البطاقة', '📋'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ البطاقة', '📋');
+      } catch (e) {
+        showToast('لم يتم النسخ', '⚠️');
+      }
+      ta.remove();
+    }
+
+    // ---------- Helper: Perceived Luminance for Custom Colors ----------
+    function isDarkHex(hex) {
+      const clean = hex.replace('#', '');
+      const r = parseInt(clean.substring(0, 2), 16) || 0;
+      const g = parseInt(clean.substring(2, 4), 16) || 0;
+      const b = parseInt(clean.substring(4, 6), 16) || 0;
+      return (0.299 * r + 0.587 * g + 0.114 * b) < 135;
+    }
+
+    // ---------- Initialize Events ----------
+    function init() {
+      document.getElementById('today-date').textContent = new Date().toLocaleDateString('ar-SA', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+
+      buildMoodGrid();
+      buildQuickGestures();
+      buildPalettes();
+
+      document.getElementById('sound-toggle-btn').textContent = state.soundEnabled ? '🔔' : '🔕';
+      document.getElementById('auto-palette-toggle').checked = state.autoPalette;
+
+      // Navigation
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById('goto-colors-btn').addEventListener('click', () => switchTab('colors'));
+
+      // Prev / Next mood buttons
+      document.getElementById('prev-mood-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectMood(state.moodIndex - 1);
+      });
+      document.getElementById('next-mood-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectMood(state.moodIndex + 1);
+      });
+
+      // Swipe & Tap gestures on the mood stage
+      const stage = document.getElementById('mood-stage');
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let moved = false;
+
+      stage.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        moved = false;
+      }, { passive: true });
+
+      stage.addEventListener('touchmove', (e) => {
+        if (Math.abs(e.touches[0].clientX - touchStartX) > 12) moved = true;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+          const charEl = document.getElementById('mood-character');
+          charEl.classList.add(dx > 0 ? 'swipe-right' : 'swipe-left');
+          setTimeout(() => {
+            charEl.classList.remove('swipe-right', 'swipe-left');
+            // RTL natural swipe
+            selectMood(dx > 0 ? state.moodIndex + 1 : state.moodIndex - 1);
+          }, 160);
+        }
+      });
+
+      stage.addEventListener('click', (e) => {
+        if (moved) return;
+        const mood = getCurrentMood();
+        const charEl = document.getElementById('mood-character');
+        charEl.classList.remove('pop');
+        void charEl.offsetWidth;
+        charEl.classList.add('pop');
+        spawnParticles(mood.particles, e.clientX || undefined, e.clientY || undefined, 12);
+        playChime(mood.freq);
+      });
+
+      // Intensity slider
+      document.getElementById('intensity-slider').addEventListener('input', (e) => {
+        state.intensity = Number(e.target.value);
+        applyTheme();
+        renderMood(false);
+      });
+
+      // Sound toggle
+      document.getElementById('sound-toggle-btn').addEventListener('click', (e) => {
+        state.soundEnabled = !state.soundEnabled;
+        e.currentTarget.textContent = state.soundEnabled ? '🔔' : '🔕';
+        savePrefs();
+        showToast(state.soundEnabled ? 'تم تشغيل المؤثرات الصوتية' : 'تم كتم الصوت', state.soundEnabled ? '🔔' : '🔕');
+        if (state.soundEnabled) playChime(523.25);
+      });
+
+      // Save mood
+      document.getElementById('save-mood-btn').addEventListener('click', () => {
+        const mood = getCurrentMood();
+        const p = getCurrentPalette();
+        const noteEl = document.getElementById('mood-note');
+        const entry = {
+          id: Date.now(),
+          timestamp: new Date().toISOString(),
+          moodId: mood.id,
+          intensity: state.intensity,
+          note: noteEl.value.trim(),
+          paletteName: p.name,
+          c1: p.c1, c2: p.c2, c3: p.c3
+        };
+        state.history.unshift(entry);
+        saveHistory();
+        noteEl.value = '';
+        spawnParticles(mood.particles, window.innerWidth / 2, window.innerHeight * 0.65, 16);
+        playChime(mood.freq * 1.5);
+        showToast(`تم حفظ "${mood.name}" في سجلك`, '💾');
+      });
+
+      // Color studio controls
+      document.getElementById('auto-palette-toggle').addEventListener('change', (e) => {
+        state.autoPalette = e.target.checked;
+        savePrefs();
+        if (state.autoPalette) {
+          state.paletteId = getCurrentMood().defaultPaletteId;
+          applyTheme();
+          showToast('تم تفعيل الألوان التلقائية للمود', '🎨');
+        }
+      });
+
+      document.getElementById('angle-slider').addEventListener('input', (e) => {
+        state.angle = Number(e.target.value);
+        document.getElementById('angle-val').textContent = `${state.angle}°`;
+        applyTheme();
+      });
+
+      document.getElementById('glow-slider').addEventListener('input', (e) => {
+        state.glow = Number(e.target.value);
+        document.getElementById('glow-val').textContent = `${state.glow}%`;
+        applyTheme();
+      });
+
+      document.getElementById('random-combo-btn').addEventListener('click', () => {
+        const p = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+        state.paletteId = p.id;
+        state.angle = Math.floor(Math.random() * 24) * 15;
+        state.autoPalette = false;
+        document.getElementById('auto-palette-toggle').checked = false;
+        document.getElementById('angle-slider').value = state.angle;
+        document.getElementById('angle-val').textContent = `${state.angle}°`;
+        savePrefs();
+        applyTheme();
+        showToast(`تشكيلة: ${p.name}`, '🎲');
+        playChime(587.33);
+      });
+
+      document.getElementById('reset-colors-btn').addEventListener('click', () => {
+        state.autoPalette = true;
+        state.angle = 135;
+        state.glow = 75;
+        state.paletteId = getCurrentMood().defaultPaletteId;
+        document.getElementById('auto-palette-toggle').checked = true;
+        document.getElementById('angle-slider').value = 135;
+        document.getElementById('angle-val').textContent = '135°';
+        document.getElementById('glow-slider').value = 75;
+        document.getElementById('glow-val').textContent = '75%';
+        savePrefs();
+        applyTheme();
+        showToast('تمت إعادة ضبط الألوان', '↩️');
+      });
+
+      document.getElementById('apply-custom-btn').addEventListener('click', () => {
+        const c1 = document.getElementById('custom-c1').value;
+        const c2 = document.getElementById('custom-c2').value;
+        const c3 = document.getElementById('custom-c3').value;
+        const dark = isDarkHex(c2);
+        state.customPalette = {
+          id: 'custom',
+          name: 'تشكيلتك الخاصة',
+          c1, c2, c3,
+          accent: dark ? '#38bdf8' : '#e11d48',
+          accentDark: dark ? '#0284c7' : '#be123c',
+          orb1: c1 + '99',
+          orb2: c2 + '88',
+          orb3: c3 + '99',
+          dark
+        };
+        state.paletteId = 'custom';
+        state.autoPalette = false;
+        document.getElementById('auto-palette-toggle').checked = false;
+        savePrefs();
+        applyTheme();
+        showToast('تم تطبيق تشكيلتك الخاصة', '✨');
+        playChime(659.25);
+      });
+
+      // Share modal
+      document.getElementById('open-share-btn').addEventListener('click', openShareModal);
+      document.getElementById('close-share-btn').addEventListener('click', closeShareModal);
+      document.getElementById('share-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'share-modal') closeShareModal();
+      });
+      document.getElementById('download-card-btn').addEventListener('click', downloadMoodCard);
+      document.getElementById('copy-card-btn').addEventListener('click', copyCardText);
+
+      // Clear history modal
+      document.getElementById('clear-history-btn').addEventListener('click', () => {
+        const m = document.getElementById('clear-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      });
+      document.getElementById('cancel-clear-btn').addEventListener('click', () => {
+        const m = document.getElementById('clear-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+      document.getElementById('confirm-clear-btn').addEventListener('click', () => {
+        state.history = [];
+        saveHistory();
+        renderHistory();
+        const m = document.getElementById('clear-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        showToast('تم مسح السجل بالكامل', '🗑️');
+      });
+
+      // Initial render
+      applyTheme();
+      renderMood(false);
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
